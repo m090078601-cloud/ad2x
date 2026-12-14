@@ -156,12 +156,12 @@ async def run_all_sessions():
 
             print("Browser fingerprint:", fingerprint, flush=True)
 
-            await page.screenshot(
-                path=out_path,
-                full_page=True
-            )
+            # await page.screenshot(
+            #     path=out_path,
+            #     full_page=True
+            # )
 
-            print("Screenshot saved:", out_path, flush=True)
+            # print("Screenshot saved:", out_path, flush=True)
 
         try:
             page = await StealthyFetcher.async_fetch(
