@@ -1,0 +1,49 @@
+
+name: Scrapling Cross Platform
+
+on:
+  workflow_dispatch:
+  schedule:             # <-- Add this line (2 spaces indent)
+    - cron: "0 * * * *" # <-- Add this line (4 spaces indent)
+jobs:
+  scrapling:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    name: Scrapling - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Scrapling browser
+        run: scrapling install
+
+      - name: Run Scrapling
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -u main.py
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: screenshots/
+          if-no-files-found: ignore
