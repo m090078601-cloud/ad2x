@@ -5,7 +5,7 @@ import time
 
 from scrapling.fetchers import StealthyFetcher
 
-URL = "https://example.com/"
+URL = "https://asiafilm.org/4/24edad31287f25fa4cbdc8fb4aab51a7"
 SHOT_DIR = "screenshots"
 
 os.makedirs(SHOT_DIR, exist_ok=True)
