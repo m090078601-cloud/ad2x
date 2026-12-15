@@ -3,8 +3,6 @@ name: Scrapling Cross Platform
 
 on:
   workflow_dispatch:
-  schedule:             # <-- Add this line (2 spaces indent)
-    - cron: "0 * * * *" # <-- Add this line (4 spaces indent)
 jobs:
   scrapling:
     strategy:
